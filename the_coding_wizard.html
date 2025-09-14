@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Compatibility Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            color: #5a3e5c;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #5a3e5c;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .description {
+            text-align: center;
+            max-width: 600px;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            color: #5a3e5c;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+        }
+        
+        .left-panel {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .result-container {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #5a3e5c;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .setting {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #5a3e5c;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e6cfe2;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            color: #5a3e5c;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #ff3366;
+        }
+        
+        input[type="text"]::placeholder {
+            color: rgba(90, 62, 92, 0.6);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 16px 0;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #calculateBtn {
+            background: linear-gradient(45deg, #ff3366, #ff6b6b);
+        }
+        
+        #calculateBtn:disabled {
+            background: linear-gradient(45deg, #cccccc, #aaaaaa);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        #resetBtn {
+            background: linear-gradient(45deg, #5a3e5c, #7c5c7e);
+        }
+        
+        button:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .heart-info {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 1rem;
+            color: #7c5c7e;
+        }
+        
+        .love-icon {
+            font-size: 2rem;
+            margin: 0 5px;
+            color: #ff3366;
+        }
+        
+        .result-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .couple-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: #5a3e5c;
+        }
+        
+        .percentage {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #ff3366;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+        }
+        
+        .message {
+            font-style: italic;
+            font-size: 1.4rem;
+            margin-top: 10px;
+            color: #7c5c7e;
+        }
+        
+        .decoration {
+            font-size: 3rem;
+            margin: 15px 0;
+            color: #ff3366;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .left-panel, .result-container {
+                max-width: 100%;
+            }
+            
+            .couple-names {
+                font-size: 1.8rem;
+            }
+            
+            .percentage {
+                font-size: 3rem;
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Love Compatibility <span class="love-icon">❤️</span></h1>
+            <p class="description">Enter your names and discover your love compatibility percentage</p>
+        </header>
+        
+        <div class="content">
+            <div class="left-panel">
+                <h2>Enter your couple names</h2>
+                <div class="setting">
+                    <label for="firstName">Your Name</label>
+                    <input type="text" id="firstName" placeholder="Enter your name">
+                </div>
+                
+                <div class="setting">
+                    <label for="secondName">Your Name</label>
+                    <input type="text" id="secondName" placeholder="Enter your name">
+                </div>
+                
+                <div class="buttons">
+                    <button id="calculateBtn">Calculate Love</button>
+                    <button id="resetBtn">Reset</button>
+                </div>
+                
+                <div class="heart-info">
+                    <p>Click "Calculate Love" to see your compatibility percentage!</p>
+                </div>
+            </div>
+            
+            <div class="result-container">
+                <div class="result-content">
+                    <h2>Your percent of love ❤️</h2>
+                    <div class="couple-names" id="coupleNames">Your Names</div>
+                    <div class="percentage" id="displayPercentage">0%</div>
+                    <div class="message" id="loveMessage">Enter your names to begin</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Love messages based on percentage
+        const loveMessages = {
+            0: "Unlucky..",
+            10: "There's a little something there...",
+            20: "A small connection!",
+            30: "Getting there!",
+            40: "There's definitely interest!",
+            50: "Halfway to perfect!",
+            60: "Strong connection!",
+            70: "Great match!",
+            80: "Amazing compatibility!",
+            90: "Almost perfect match!",
+            100: "Soulmates! Perfect match!"
+        };
+        
+        // Generate random love percentage
+        function generateLovePercentage() {
+            // Generate a random percentage with a slight bias toward higher values
+            return Math.floor(Math.min(100, Math.max(0, Math.random() * 70 + 30)));
+        }
+        
+        // Get love message based on percentage
+        function getLoveMessage(percentage) {
+            const range = Math.floor(percentage / 10) * 10;
+            return loveMessages[range] || loveMessages[0];
+        }
+        
+        // Update display function
+        function updateDisplay() {
+            // Get names from input
+            const firstName = document.getElementById('firstName').value.trim() || "First";
+            const secondName = document.getElementById('secondName').value.trim() || "Second";
+            
+            // Generate random love percentage
+            const lovePercentage = generateLovePercentage();
+            
+            // Update name and percentage display
+            document.getElementById('coupleNames').textContent = `${firstName} ❤️ ${secondName}`;
+            document.getElementById('displayPercentage').textContent = `${lovePercentage}%`;
+            document.getElementById('loveMessage').textContent = getLoveMessage(lovePercentage);
+            
+            // Disable the calculate button after first click
+            document.getElementById('calculateBtn').disabled = true;
+        }
+        
+        // Reset function
+        function resetForm() {
+            document.getElementById('firstName').value = "";
+            document.getElementById('secondName').value = "";
+            
+            document.getElementById('coupleNames').textContent = "Your Names";
+            document.getElementById('displayPercentage').textContent = "0%";
+            document.getElementById('loveMessage').textContent = "Enter your names to begin";
+            
+            // Re-enable the calculate button
+            document.getElementById('calculateBtn').disabled = false;
+        }
+        
+        // Button event listeners
+        document.getElementById('calculateBtn').addEventListener('click', updateDisplay);
+        
+        document.getElementById('resetBtn').addEventListener('click', resetForm);
+    </script>
+</body>
+</html>
